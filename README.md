@@ -5,11 +5,12 @@ Clásico juego arcade Space Invaders hecho en Python con Pygame.
 ## Controles
 
 | Tecla | Acción |
-|-------|--------|
-| ← → | Mover la nave |
+| --- | --- |
+| ENTER | Iniciar juego (en el menú) |
+| ← → / A D | Mover la nave |
 | ESPACIO | Disparar |
-| R | Reintentar (en Game Over) |
-| ESC | Salir (en Game Over) |
+| R | Reintentar (en Game Over / Victoria) |
+| ESC | Volver al menú / Salir |
 
 ## Características
 
@@ -54,6 +55,12 @@ SpaceInvader/
 │   ├── images/                 # Sprites e imágenes
 │   ├── audios/                 # Efectos de sonido y música
 │   └── fonts/                  # Fuentes
+├── .github/                    # Templates de PR/Issues y CI
+├── CONTRIBUTING.md             # Guía para contribuir
 ├── requirements.txt
 └── README.md
 ```
+
+## Contribuir
+
+Las contribuciones son bienvenidas. Revisa [CONTRIBUTING.md](CONTRIBUTING.md) para ver el flujo recomendado y usa el template de Pull Request al abrir un PR.
