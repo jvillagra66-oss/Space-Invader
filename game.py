@@ -10,7 +10,7 @@ from entities.explosion import Explosion
 from entities.powerup import PowerUp
 
 
-WIDTH, HEIGHT = 900, 700
+WIDTH, HEIGHT = 1100, 800
 FPS = 60
 
 WAVE_CONFIG = [
