@@ -14,7 +14,7 @@ Clásico juego arcade Space Invaders hecho en Python con Pygame.
 
 ## Características
 
-- **Sistema de olas** — 6 olas con dificultad progresiva
+- **Sistema de olas** — 6 olas con dificultad progresiva (enemigos y disparos enemigos más rápidos en cada nivel)
 - **Enemigos por fases** — cada ola tiene 2 fases: primero enemigos tipo 1 (no disparan), luego tipo 2 (disparan)
 - **Power-ups** que caen del cielo:
   - 🟢 **Points** — +50 puntos
