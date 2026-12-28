@@ -10,7 +10,7 @@ from entities.explosion import Explosion
 from entities.powerup import PowerUp
 
 
-WIDTH, HEIGHT = 900, 700
+WIDTH, HEIGHT = 1100, 800
 FPS = 60
 
 WAVE_CONFIG = [
@@ -297,7 +297,8 @@ class Game:
         # Enemy shooting
         for e in list(self.enemies):
             if e.maybe_shoot():
-                self.enemy_bullets.add(EnemyBullet(e.rect.centerx, e.rect.bottom + 4, speed=5 + self.wave * 0.2, image=self.enemy_bullet_image))
+                bullet_speed = min(14, 5 + (self.wave - 1) * 0.6 + (self.wave_phase - 1) * 0.2)
+                self.enemy_bullets.add(EnemyBullet(e.rect.centerx, e.rect.bottom + 4, speed=bullet_speed, image=self.enemy_bullet_image))
 
         # Bullet hits enemy
         hits = pygame.sprite.groupcollide(self.enemies, self.player_bullets, True, True)
