@@ -2,10 +2,16 @@
 
 Esta carpeta se usará para la versión web del juego (objetivo: despliegue en Vercel).
 
+## Contenido
+
+- `index.html`: página placeholder para validar despliegue en Vercel.
+- `main.py`: entrada web inicial (wrapper async) que reutiliza la lógica del juego desktop.
+
 ## Estado
 
 - Scaffold inicial creado.
-- La adaptación del código del juego a ejecución web (Pygbag/async) se hará en un PR separado.
+- Entrada web async inicial creada (base para Pygbag).
+- Falta ajustar compatibilidad total navegador/assets y pipeline de build en PRs siguientes.
 
 ## Objetivo técnico
 
