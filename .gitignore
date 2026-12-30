@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+.DS_Store
+/tmp/
+.github/workflows/python-check.yml
+
+# Web build outputs (pygbag/vercel)
+build/
+web/build/
