@@ -1,59 +1,81 @@
-# Space Invader
+## Space Invader
+### Clásico juego arcade Space Invaders hecho en Python con Pygame.
 
-Clásico juego arcade Space Invaders hecho en Python con Pygame.
+Controles
+Tecla	Acción
+ENTER	Iniciar juego (en el menú)
+← → / A D	Mover la nave
+ESPACIO	Disparar (mantener para disparo continuo)
+R	Reintentar (en Game Over / Victoria)
+ESC	Volver al menú / Salir
+Características
+Sistema de olas — 6 olas con dificultad progresiva (enemigos y disparos enemigos más rápidos en cada nivel)
+Enemigos por fases — cada ola tiene 2 fases: primero enemigos tipo 1 (no disparan), luego tipo 2 (disparan)
+Power-ups que caen del cielo:
+🟢 Points — +50 puntos
+🔵 Speed — velocidad de nave aumentada temporalmente
+🟡 Shield — escudo que absorbe un golpe
+Sistema de combo — matar enemigos seguidos multiplica el puntaje
+Fondo animado — estrellas titilantes y planetas rotando (con soporte para imagen de fondo)
+Efectos visuales y de sonido — disparo, explosión animada y música/sonidos
+Pantalla de juego ampliada — ventana de 1100x800 para mejor visibilidad
+Menú principal y pantalla de Game Over/Victoria con opción de reintentar
+Soporte de assets personalizados — el juego carga sprites/sonidos si están disponibles y usa fallback si faltan
+Assets incluidos / personalizados
+El proyecto soporta dos ubicaciones para assets:
 
-## Controles
+Carpetas estándar del proyecto
+assets/images/
+assets/audios/
+assets/fonts/
+Carpetas personalizadas (compatibilidad con este repo)
+picture game/ (sprites/fondo)
+song/ (efectos de sonido)
+explosion game/ (frames de explosión 1.png a 12.png)
+Mapeo actual (si existen los archivos):
 
-| Tecla | Acción |
-|-------|--------|
-| ← → | Mover la nave |
-| ESPACIO | Disparar |
-| R | Reintentar (en Game Over) |
-| ESC | Salir (en Game Over) |
+Nave del jugador: picture game/A1.png
+Enemigo tipo 1: picture game/E1.png
+Enemigo tipo 2: picture game/SS.png
+Disparo jugador: picture game/B1.png
+Disparo enemigo: picture game/B2.png
+Fondo: picture game/fondo.png
+Sonidos: song/laser.wav, song/Space Invaders_explosion.wav / song/explosion.wav
+Explosión animada: explosion game/1.png ... explosion game/12.png
+Si falta algún asset, el juego usa gráficos/efectos de respaldo para poder ejecutarse igual.
 
-## Características
-
-- **Sistema de olas** — 6 olas con dificultad progresiva
-- **Enemigos por fases** — cada ola tiene 2 fases: primero enemigos tipo 1 (no disparan), luego tipo 2 (disparan)
-- **Power-ups** que caen del cielo:
-  - 🟢 **Points** — +50 puntos
-  - 🔵 **Speed** — velocidad de nave aumentada temporalmente
-  - 🟡 **Shield** — escudo que absorbe un golpe
-- **Sistema de combo** — matar enemigos seguidos multiplica el puntaje
-- **Fondo animado** — estrellas titilantes y planetas rotando
-- **Efectos de sonido** — disparo, explosión y música de fondo
-- **Menú principal** y pantalla de Game Over con opción de reintentar
-
-## Instalación
-
-```bash
+Instalación
 pip install -r requirements.txt
 python main.py
-```
-
-## Requisitos
-
-- Python 3.8+
-- pygame-ce
-
-## Estructura del proyecto
-
-```
+Requisitos
+Python 3.8+
+pygame-ce
+Estructura del proyecto
 SpaceInvader/
 ├── main.py                     # Punto de entrada
 ├── game.py                     # Clase Game (lógica principal)
 ├── entities/
 │   ├── __init__.py
 │   ├── background.py           # Fondo animado (estrellas, planetas)
-│   ├── bullet.py               # Bala del jugador
+│   ├── bullet.py               # Bala del jugador/enemigos
 │   ├── enemy.py                # Enemigo
 │   ├── explosion.py            # Animación de explosión
 │   ├── player.py               # Nave del jugador
 │   └── powerup.py              # Power-ups
 ├── assets/
-│   ├── images/                 # Sprites e imágenes
-│   ├── audios/                 # Efectos de sonido y música
-│   └── fonts/                  # Fuentes
+│   ├── images/                 # Sprites e imágenes (opcional)
+│   ├── audios/                 # Efectos de sonido y música (opcional)
+│   └── fonts/                  # Fuentes (opcional)
+├── picture game/               # Sprites/fondo personalizados (opcional)
+├── song/                       # Sonidos personalizados (opcional)
+├── explosion game/             # Frames de explosión (opcional)
+├── .github/                    # Templates de PR/Issues
+├── CONTRIBUTING.md             # Guía para contribuir
 ├── requirements.txt
 └── README.md
-```
+Contribuir
+Las contribuciones son bienvenidas.
+
+Lee la guía en CONTRIBUTING.md
+Abre issues usando los templates de .github/ISSUE_TEMPLATE/
+Envía cambios mediante Pull Request usando el template de PR
