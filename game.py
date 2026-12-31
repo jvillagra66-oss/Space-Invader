@@ -28,7 +28,8 @@ class Game:
     def __init__(self):
         pygame.init()
         pygame.mixer.init()
-        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        self.window = pygame.display.set_mode((WIDTH, HEIGHT), pygame.RESIZABLE)
+        self.screen = pygame.Surface((WIDTH, HEIGHT))
         pygame.display.set_caption("Space Invader")
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font(None, 40)
@@ -185,6 +186,8 @@ class Game:
         self.combo_timer = 0
         self.max_combo = 0
         self.spawn_wave()
+        self.demo_timer = 0
+        self.demo_dir = 1
         self.running = True
 
     def spawn_wave(self):
@@ -241,6 +244,9 @@ class Game:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
+            elif event.type == pygame.VIDEORESIZE:
+                # La ventana se puede agrandar/achicar; el juego se escala a la ventana.
+                self.window = pygame.display.set_mode((event.w, event.h), pygame.RESIZABLE)
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
                     if self.state in ("menu", "game_over", "victory"):
@@ -258,9 +264,8 @@ class Game:
 
     def start_game(self):
         # keep score/lives if coming from fresh reset; reset() sets menu
+        self.reset()  # partida limpia
         self.state = "playing"
-        if self.score == 0 and self.lives == 3 and self.wave == 1 and len(self.enemies) > 0:
-            pass
         self.start_music()
 
     def try_shoot(self):
@@ -271,6 +276,9 @@ class Game:
 
     def update(self):
         self.background.update()
+        if self.state == "menu":
+            self.update_menu_demo()
+            return
         if self.state != "playing":
             return
 
@@ -392,11 +400,85 @@ class Game:
             s = self.small_font.render("ESCUDO", True, (255, 230, 90))
             self.screen.blit(s, (WIDTH // 2 - s.get_width() // 2, 38))
 
+    def update_menu_demo(self):
+        # Demo visual en el menú (sin puntaje/vidas reales)
+        self.demo_timer += 1
+        if not hasattr(self, 'demo_dir'):
+            self.demo_dir = 1
+
+        # movimiento automático del jugador
+        self.player.rect.x += self.demo_dir * 3
+        if self.player.rect.left < 60:
+            self.player.rect.left = 60
+            self.demo_dir = 1
+        elif self.player.rect.right > WIDTH - 60:
+            self.player.rect.right = WIDTH - 60
+            self.demo_dir = -1
+
+        # disparo automático
+        if self.demo_timer % 28 == 0:
+            if self.player.shoot():
+                self.player_bullets.add(Bullet(self.player.rect.centerx, self.player.rect.top - 6, speed=-11, image=self.bullet_image))
+
+        # mover balas/enemigos/explosiones
+        self.player_bullets.update()
+        self.enemy_bullets.update()
+        self.enemies.update()
+        self.explosions.update()
+
+        # mantener enemigos en movimiento suave en demo
+        hit_edge = any(e.edge_hit(WIDTH) for e in self.enemies)
+        if hit_edge:
+            for e in self.enemies:
+                e.descend()
+                # en demo evitamos que bajen demasiado
+                if e.rect.top > 260:
+                    e.rect.top = 80
+
+        # disparo enemigo ocasional en demo
+        for e in list(self.enemies):
+            if random.random() < 0.0015:
+                self.enemy_bullets.add(EnemyBullet(e.rect.centerx, e.rect.bottom + 4, speed=5, image=self.enemy_bullet_image))
+
+        # colisiones de demo (sin vidas ni score)
+        hits = pygame.sprite.groupcollide(self.enemies, self.player_bullets, True, True)
+        for enemy, _ in hits.items():
+            self.explosions.add(Explosion(enemy.rect.center, frames=self.explosion_frames))
+
+        # limpiar balas enemigas fuera de pantalla inferior ya lo hace update, pero también cerca del jugador en demo
+        for b in list(self.enemy_bullets):
+            if b.rect.top > HEIGHT - 90:
+                b.kill()
+
+        # si se vacía, rearmar una oleada de muestra
+        if not self.enemies:
+            self.wave = 1
+            self.wave_phase = 1
+            self.spawn_wave()
+
     def draw_menu(self):
+        # Dibujar una "partida de ejemplo" detrás del texto
+        for bullet in self.player_bullets:
+            self.screen.blit(bullet.image, bullet.rect)
+        for bullet in self.enemy_bullets:
+            self.screen.blit(bullet.image, bullet.rect)
+        for enemy in self.enemies:
+            self.screen.blit(enemy.image, enemy.rect)
+        self.player.draw(self.screen)
+        for ex in self.explosions:
+            self.screen.blit(ex.image, ex.rect)
+
+        # capa oscura para legibilidad del menú
+        overlay = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
+        overlay.fill((0, 0, 0, 110))
+        self.screen.blit(overlay, (0, 0))
+
         title = self.big_font.render("SPACE INVADER", True, (120, 220, 255))
         hint = self.font.render("Presiona ENTER para jugar", True, (240, 240, 240))
         hint2 = self.small_font.render("Flechas/A-D: mover   ESPACIO: disparar   ESC: salir", True, (200, 200, 200))
-        self.screen.blit(title, title.get_rect(center=(WIDTH // 2, HEIGHT // 2 - 70)))
+        demo = self.small_font.render("DEMO EN VIVO", True, (255, 230, 120))
+        self.screen.blit(title, title.get_rect(center=(WIDTH // 2, HEIGHT // 2 - 90)))
+        self.screen.blit(demo, demo.get_rect(center=(WIDTH // 2, HEIGHT // 2 - 45)))
         self.screen.blit(hint, hint.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 10)))
         self.screen.blit(hint2, hint2.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 60)))
 
@@ -406,7 +488,7 @@ class Game:
             "Mata enemigos seguidos para aumentar el combo",
         ]
         for i, line in enumerate(legend):
-            surf = self.small_font.render(line, True, (170, 200, 170))
+            surf = self.small_font.render(line, True, (190, 220, 190))
             self.screen.blit(surf, surf.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 130 + i * 28)))
 
     def draw_game_over(self, victory=False):
@@ -451,6 +533,13 @@ class Game:
             elif self.state == "victory":
                 self.draw_game_over(victory=True)
 
+        # Escala la superficie base (1100x800) al tamaño actual de la ventana
+        window_size = self.window.get_size()
+        if window_size != self.screen.get_size():
+            scaled = pygame.transform.smoothscale(self.screen, window_size)
+            self.window.blit(scaled, (0, 0))
+        else:
+            self.window.blit(self.screen, (0, 0))
         pygame.display.flip()
 
     def run(self):
