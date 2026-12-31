@@ -24,7 +24,12 @@ class Player(pygame.sprite.Sprite):
             self.rect.x -= self.speed
         if keys[pygame.K_RIGHT] or keys[pygame.K_d]:
             self.rect.x += self.speed
-        self.rect.clamp_ip(pygame.Rect(0, 0, self.screen_width, self.screen_height))
+        # adelante (arriba) / atrás (abajo)
+        if keys[pygame.K_UP] or keys[pygame.K_w]:
+            self.rect.y -= self.speed
+        if keys[pygame.K_DOWN] or keys[pygame.K_s]:
+            self.rect.y += self.speed
+        self.rect.clamp_ip(pygame.Rect(0, self.screen_height // 2, self.screen_width, self.screen_height // 2))
 
         if self.shoot_cooldown > 0:
             self.shoot_cooldown -= 1

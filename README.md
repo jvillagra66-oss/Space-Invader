@@ -7,7 +7,8 @@ Clásico juego arcade Space Invaders hecho en Python con Pygame.
 | Tecla | Acción |
 | --- | --- |
 | ENTER | Iniciar juego (en el menú) |
-| ← → / A D | Mover la nave |
+| ← → / A D | Mover la nave (izquierda / derecha) |
+| ↑ ↓ / W S | Mover la nave adelante y atrás |
 | ESPACIO | Disparar (mantener para disparo continuo) |
 | R | Reintentar (en Game Over / Victoria) |
 | ESC | Volver al menú / Salir |
@@ -24,6 +25,7 @@ Clásico juego arcade Space Invaders hecho en Python con Pygame.
 - **Fondo animado** — estrellas titilantes y planetas rotando (con soporte para imagen de fondo)
 - **Efectos visuales y de sonido** — disparo, explosión animada y música/sonidos
 - **Pantalla de juego ampliada y redimensionable** — ventana base `1100x800` y se puede agrandar/achicar (escala automática)
+- **Movimiento adelante/atrás** — la nave puede moverse arriba/abajo y los enemigos oscilan verticalmente
 - **Inicio animado** — demo en vivo en el menú para ver una partida de ejemplo antes de jugar
 - **Menú principal** y pantalla de Game Over/Victoria con opción de reintentar
 - **Soporte de assets personalizados** — el juego carga sprites/sonidos si están disponibles y usa fallback si faltan

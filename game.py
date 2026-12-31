@@ -432,8 +432,8 @@ class Game:
             for e in self.enemies:
                 e.descend()
                 # en demo evitamos que bajen demasiado
-                if e.rect.top > 260:
-                    e.rect.top = 80
+                if e.origin_y > 260:
+                    e.origin_y = 80
 
         # disparo enemigo ocasional en demo
         for e in list(self.enemies):
@@ -475,7 +475,7 @@ class Game:
 
         title = self.big_font.render("SPACE INVADER", True, (120, 220, 255))
         hint = self.font.render("Presiona ENTER para jugar", True, (240, 240, 240))
-        hint2 = self.small_font.render("Flechas/A-D: mover   ESPACIO: disparar   ESC: salir", True, (200, 200, 200))
+        hint2 = self.small_font.render("Flechas/WASD: mover   ESPACIO: disparar   ESC: salir", True, (200, 200, 200))
         demo = self.small_font.render("DEMO EN VIVO", True, (255, 230, 120))
         self.screen.blit(title, title.get_rect(center=(WIDTH // 2, HEIGHT // 2 - 90)))
         self.screen.blit(demo, demo.get_rect(center=(WIDTH // 2, HEIGHT // 2 - 45)))

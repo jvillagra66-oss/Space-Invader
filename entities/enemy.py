@@ -1,3 +1,4 @@
+import math
 import random
 import pygame
 
@@ -29,9 +30,16 @@ class Enemy(pygame.sprite.Sprite):
             pygame.draw.rect(self.image, (40, 10, 10), (23, 15, 6, 6))
 
         self.rect = self.image.get_rect(topleft=(x, y))
+        # movimiento adelante/atrás (vertical oscilatorio)
+        self.origin_y = y
+        self.vertical_phase = random.uniform(0, math.tau)
+        self.vertical_amplitude = 14
+        self.vertical_speed = 0.04
 
     def update(self):
         self.rect.x += self.speed * self.direction
+        self.vertical_phase += self.vertical_speed
+        self.rect.y = int(self.origin_y + math.sin(self.vertical_phase) * self.vertical_amplitude)
 
     def maybe_shoot(self):
         if self.enemy_type >= 2 and random.random() < self.shoot_chance:
@@ -42,5 +50,6 @@ class Enemy(pygame.sprite.Sprite):
         return self.rect.left <= 10 or self.rect.right >= screen_width - 10
 
     def descend(self):
-        self.rect.y += self.drop_amount
+        self.origin_y += self.drop_amount
+        self.rect.y = int(self.origin_y + math.sin(self.vertical_phase) * self.vertical_amplitude)
         self.direction *= -1
