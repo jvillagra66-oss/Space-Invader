@@ -432,8 +432,8 @@ class Game:
             for e in self.enemies:
                 e.descend()
                 # en demo evitamos que bajen demasiado
-                if e.rect.top > 260:
-                    e.rect.top = 80
+                if e.origin_y > 260:
+                    e.origin_y = 80
 
         # disparo enemigo ocasional en demo
         for e in list(self.enemies):
