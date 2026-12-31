@@ -44,7 +44,7 @@ SpaceInvader/
 │   └── README.md               # Notas de ejecución/build web
 ├── scripts/
 │   └── build-web.sh            # Script de build para generar salida estática
-├── vercel.json                 # Configuración de Vercel (output/static headers)
+├── vercel.json                 # Configuración de Vercel (build/output)
 ├── docs/
 │   └── VERCEL_WEB_ARCHITECTURE.md
 └── ...
@@ -63,34 +63,36 @@ SpaceInvader/
 
 Cada cambio se hace en una rama y se integra por Pull Request.
 
-### PR 1 - Arquitectura (este documento)
+### PR 1 - Arquitectura (documento base)
 - Define estrategia de despliegue en Vercel.
 - Define estructura de carpetas y plan de implementación.
 - Define convención de PRs.
 
 ### PR 2 - Scaffold de despliegue en Vercel
-- Agrega `vercel.json`.
+- Agrega `vercel.json` inicial.
 - Agrega estructura base `web/` y/o scripts de build.
 - Documenta comandos locales.
 
-### PR 3 - Adaptación del juego para web (Pygbag)
-- Crea entrada web compatible con `asyncio`.
-- Ajusta loop/carga de recursos para navegador.
+### PR 3 - Entrada web async (Pygbag)
+- Crea `web/main.py` con loop async.
+- Reutiliza `Game` del código desktop.
 - Mantiene compatibilidad con ejecución desktop.
 
-### PR 4 - Assets/build pipeline para producción
-- Ajusta empaquetado/copia de assets.
-- Verifica build web local.
-- Documenta despliegue final en Vercel.
+### PR 4 - Configuración de build para Vercel
+- Ajusta `scripts/build-web.sh` para ejecutar `pygbag --build web`.
+- Configura `vercel.json` con `buildCommand` y `outputDirectory`.
+- Agrega ignores de artefactos de build.
 
-### PR 5+ - Mejoras
+### PR 5+ - Compatibilidad y mejoras
+- Ajustes de assets/rutas para navegador.
 - Controles táctiles, pantalla completa, optimización, UX móvil, etc.
 
 ## Convención sugerida para ramas y PRs
 
-- Rama: `feat/web-pygbag-entry`
-- Rama: `chore/vercel-config`
 - Rama: `docs/vercel-architecture`
+- Rama: `chore/vercel-scaffold`
+- Rama: `feat/web-pygbag-entry`
+- Rama: `chore/vercel-build-config`
 
 Formato sugerido de PR:
 - **Título:** corto y específico
@@ -98,20 +100,15 @@ Formato sugerido de PR:
 - **Alcance:** un tema por PR
 - **Checklist:** build probado / sin romper desktop / docs actualizadas
 
-## Comandos objetivo (a implementar en PRs siguientes)
+## Comandos objetivo (estado actual)
 
 ```bash
 # Desktop (actual)
 python main.py
 
-# Web (propuesto)
-# 1) instalar pygbag
+# Web (preparación / requiere pygbag instalado)
 pip install pygbag
-
-# 2) build web
-pygbag --build web
-
-# 3) salida estática para Vercel (definir carpeta final en PR de scaffold)
+bash scripts/build-web.sh
 ```
 
 ## Criterios de aceptación (Definition of Done)

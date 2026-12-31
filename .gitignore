@@ -8,3 +8,7 @@ venv/
 .DS_Store
 /tmp/
 .github/workflows/python-check.yml
+
+# Web build outputs (pygbag/vercel)
+build/
+web/build/
