@@ -23,6 +23,7 @@ Clásico juego arcade Space Invaders hecho en Python con Pygame.
 - **Sistema de combo** — matar enemigos seguidos multiplica el puntaje
 - **Fondo animado** — estrellas titilantes y planetas rotando (con soporte para imagen de fondo)
 - **Efectos visuales y de sonido** — disparo, explosión animada y música/sonidos
+- **Pantalla de juego ampliada** — ventana de `1100x800` para mejor visibilidad
 - **Menú principal** y pantalla de Game Over/Victoria con opción de reintentar
 - **Soporte de assets personalizados** — el juego carga sprites/sonidos si están disponibles y usa fallback si faltan
 
@@ -52,7 +53,7 @@ Mapeo actual (si existen los archivos):
 
 > Si falta algún asset, el juego usa gráficos/efectos de respaldo para poder ejecutarse igual.
 
-## Instalación
+## Instalación (modo escritorio)
 
 ```bash
 pip install -r requirements.txt
@@ -64,11 +65,34 @@ python main.py
 - Python 3.8+
 - pygame-ce
 
+## Versión web / despliegue en Vercel (en preparación)
+
+Se está preparando una versión web para desplegar en Vercel usando **Pygbag** (Python/Pygame en navegador), con trabajo dividido en Pull Requests.
+
+### Qué ya se preparó (en PRs de web)
+
+- Arquitectura y plan de implementación (`docs/VERCEL_WEB_ARCHITECTURE.md`)
+- Scaffold web (`web/`, `vercel.json`)
+- Entrada web async inicial (`web/main.py`) para compatibilidad con Pygbag
+- Script/configuración base de build (`scripts/build-web.sh`, `vercel.json`)
+
+### Comandos previstos (web)
+
+```bash
+# Instalar pygbag
+python3 -m pip install pygbag
+
+# Generar build web
+bash scripts/build-web.sh
+```
+
+> Nota: la compatibilidad web final (assets/rutas/audio en navegador) puede requerir ajustes adicionales en PRs siguientes.
+
 ## Estructura del proyecto
 
 ```text
 SpaceInvader/
-├── main.py                     # Punto de entrada
+├── main.py                     # Punto de entrada (desktop)
 ├── game.py                     # Clase Game (lógica principal)
 ├── entities/
 │   ├── __init__.py
@@ -85,6 +109,9 @@ SpaceInvader/
 ├── picture game/               # Sprites/fondo personalizados (opcional)
 ├── song/                       # Sonidos personalizados (opcional)
 ├── explosion game/             # Frames de explosión (opcional)
+├── web/                        # Entrada/scaffold para versión web (Vercel/Pygbag)
+├── scripts/                    # Scripts de build web
+├── docs/                       # Documentación técnica/arquitectura
 ├── .github/                    # Templates de PR/Issues
 ├── CONTRIBUTING.md             # Guía para contribuir
 ├── requirements.txt
@@ -101,7 +128,7 @@ Las contribuciones son bienvenidas.
 
 ### Flujo rápido para PR
 
-1. Crear rama (`feat/...` o `fix/...`)
+1. Crear rama (`feat/...` o `fix/...` o `docs/...`)
 2. Hacer cambios y probar localmente
 3. Hacer commit con mensaje claro
 4. Push de la rama
