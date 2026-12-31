@@ -28,7 +28,8 @@ class Game:
     def __init__(self):
         pygame.init()
         pygame.mixer.init()
-        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        self.window = pygame.display.set_mode((WIDTH, HEIGHT), pygame.RESIZABLE)
+        self.screen = pygame.Surface((WIDTH, HEIGHT))
         pygame.display.set_caption("Space Invader")
         self.clock = pygame.time.Clock()
         self.font = pygame.font.Font(None, 40)
@@ -241,6 +242,9 @@ class Game:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
+            elif event.type == pygame.VIDEORESIZE:
+                # La ventana se puede agrandar/achicar; el juego se escala a la ventana.
+                self.window = pygame.display.set_mode((event.w, event.h), pygame.RESIZABLE)
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
                     if self.state in ("menu", "game_over", "victory"):
@@ -451,6 +455,13 @@ class Game:
             elif self.state == "victory":
                 self.draw_game_over(victory=True)
 
+        # Escala la superficie base (1100x800) al tamaño actual de la ventana
+        window_size = self.window.get_size()
+        if window_size != self.screen.get_size():
+            scaled = pygame.transform.smoothscale(self.screen, window_size)
+            self.window.blit(scaled, (0, 0))
+        else:
+            self.window.blit(self.screen, (0, 0))
         pygame.display.flip()
 
     def run(self):
